@@ -14,6 +14,20 @@ Smarter models are *more* confident, not *more* thorough. The failure mode of a 
 
 Proofbar is the guardrail against confident fabrication. It's a **discipline lock** — the same checklist runs every time, regardless of how smart or how rushed the agent is.
 
+## Use cases
+
+Proofbar applies anywhere "did it actually work?" matters. Common scenarios:
+
+| Scenario | What proofbar forces you to prove |
+|----------|-----------------------------------|
+| **After building/editing code** | It builds, tests pass, the entry point runs, and the edge paths (cancel/error/empty) behave — not just the sunny path. |
+| **After a deploy or config change** | The *new* state is live (fresh PID, new port serving, old one dead) — not "the server is running." |
+| **A web app feature** | The real user path works end to end, the side effect landed (DB row, network call, DOM state), and it survives a reload. |
+| **A CLI tool / script** | The output is correct against known input, and flags like `--dry-run` actually gate writes. |
+| **A data pipeline / ETL** | Output matches the expected transformation, and empty/malformed input is handled without crashing. |
+| **A desktop app** | Keyboard shortcuts and UI flows work via the real path, with the side effect and persistence verified. |
+| **Before shipping / merging / handoff** | Every acceptance criterion is evidenced or explicitly marked out of scope — nothing silently skipped. |
+
 ## The Proof Bar
 
 Do NOT submit "it opens" or "it ran without error" as proof. A proof must:
@@ -61,7 +75,7 @@ Ask naturally — the skill auto-triggers on "verify," "test," "check it works,"
 proofbar/
 ├── SKILL.md                 # the proof bar, 4-phase procedure, report deliverable
 ├── references/
-│   └── examples.md          # 5 weak-vs-strong proof examples (web, CLI, config, desktop, ETL)
+│   └── examples.md          # 8 weak-vs-strong proof examples (web, CLI, config, desktop, ETL, DB, API, cron)
 └── templates/
     └── report.md            # the standardized verification report
 ```

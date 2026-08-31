@@ -71,6 +71,48 @@ Concrete applications of the proof bar. Each shows the **weak proof** (what a la
 
 ---
 
+## Example 6 — A database migration: "the schema change applied cleanly"
+
+**Weak proof:** "I ran the migration and it said 'done'."
+
+**Strong proof:**
+1. `terminal` → run the migration against a **copy** of the DB (never the live one first).
+2. **Verify the schema** — query the DB for the new table/column/index and show it exists.
+3. **Verify the data** — confirm existing rows survived and any backfill produced the expected values.
+4. **Test the rollback** — run the down-migration and confirm the schema returns to the prior state.
+5. **Check the edge path** — run the migration twice; confirm it's idempotent (no duplicate columns/errors).
+6. Capture the migration output and the schema queries.
+
+---
+
+## Example 7 — An API endpoint: "POST /api/notes returns 201 and persists"
+
+**Weak proof:** "I hit the endpoint and got a 201."
+
+**Strong proof:**
+1. `terminal` → `curl` the endpoint with a known payload.
+2. **Verify the response body** — show the returned object has the expected id and fields (not just the status code).
+3. **Verify the side effect** — query the DB / list endpoint to confirm the record actually persisted.
+4. **Check the edge paths** — send an empty body (expect 400), a malformed payload (expect 422), and an unauthorized request (expect 401).
+5. **Test persistence** — re-fetch the record after a moment; confirm it's still there.
+6. Capture the request, response, and the DB/list confirmation.
+
+---
+
+## Example 8 — A scheduled job / cron: "the job ran and did its work"
+
+**Weak proof:** "The cron fired and the log shows it ran."
+
+**Strong proof:**
+1. `terminal` → trigger the job manually (or wait for the schedule) with a known input.
+2. **Verify the side effect** — check the output file, DB row, or notification that the job was *supposed* to produce.
+3. **Check the edge path** — run it with no input / empty queue; confirm it handles the empty case without erroring.
+4. **Verify idempotency** — run it twice; confirm it doesn't double-send or double-write.
+5. **Test the schedule** — confirm the cron entry is correct and the job actually fires on time (not just that it *can* run).
+6. Capture the job log and the side-effect proof.
+
+---
+
 ## Common thread
 
 Every strong proof answers three questions a reviewer would ask:
