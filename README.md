@@ -2,7 +2,11 @@
 
 **Verify code and running systems to a standard a skeptical reviewer would accept — not "look, it opens."**
 
-Proofbar is a Hermes Agent skill that turns verification from a coin-flip into a repeatable discipline. It forces the agent to prove its work with real evidence, check the edge paths, and hand back a standardized report a human can trust at a glance — so you spend 30 seconds skimming instead of re-testing everything yourself.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+Proofbar is a [Hermes Agent](https://hermes-agent.nousresearch.com/docs) skill that turns verification from a coin-flip into a repeatable discipline. It forces the agent to prove its work with real evidence, check the edge paths, and hand back a standardized report a human can trust at a glance — so you spend 30 seconds skimming instead of re-testing everything yourself.
+
+> **Goal:** minimize human verification in the loop. A human stops re-checking the agent only when they can trust it at a glance.
 
 ## Why it exists
 
